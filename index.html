@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Floating Hearts Background */
+        .heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 20px;
+            animation: float 5s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Welcome Overlay */
+        #overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(176, 0, 58, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.5s;
+        }
+
+        .modal-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            width: 85%;
+            max-width: 350px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Container for everything */
+        #main-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Center Content Box */
+        #question-screen {
+            position: relative;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        h1 { color: #b0003a; font-size: 2rem; text-shadow: 2px 2px 4px rgba(255,255,255,0.5); }
+
+        #yesBtn {
+            background: #ff4d6d;
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s ease;
+            z-index: 200;
+        }
+
+        #noBtn {
+            position: fixed; /* Allows random placement */
+            background: white;
+            color: #ff4d6d;
+            padding: 10px 25px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            z-index: 150;
+            white-space: nowrap;
+        }
+
+        .hidden { display: none !important; }
+
+        /* BOUQUET & SUCCESS STYLES */
+        .minion-gif { width: 200px; border-radius: 15px; margin: 20px 0; }
+        .bouquet-container { position: relative; width: 160px; height: 160px; margin: 0 auto; }
+        .flower { position: absolute; transform: scale(0); animation: growFlower 0.8s forwards ease-out; }
+        .f1 { top: 0; left: 50px; animation-delay: 0.2s; }
+        .f2 { top: 20px; left: 10px; animation-delay: 0.4s; }
+        .f3 { top: 20px; left: 90px; animation-delay: 0.6s; }
+        .f4 { top: 60px; left: 30px; animation-delay: 0.8s; }
+        .f5 { top: 60px; left: 70px; animation-delay: 1s; }
+        @keyframes growFlower { to { transform: scale(1); } }
+        .petal { position: absolute; background: #9c27b0; width: 25px; height: 25px; border-radius: 50% 50% 0 50%; transform-origin: bottom right; }
+        .center { position: absolute; width: 12px; height: 12px; background: #ffd700; border-radius: 50%; top: 19px; left: 19px; z-index: 5; }
+        .stem-bundle { position: absolute; width: 4px; height: 100px; background: #2e8b57; bottom: -40px; left: 78px; border-radius: 2px; z-index: -1; }
+        
+        .letter-box { background: rgba(255,255,255,0.8); padding: 20px; border-radius: 15px; margin-top: 20px; max-width: 300px; }
+    </style>
+</head>
+<body>
+
+    <div id="overlay">
+        <div class="modal-box">
+            <h2>Hii! </h2>
+            <p>I have a question for you...</p>
+            <button onclick="startApp()" style="background: #ff4d6d; color: white; border:none; padding:10px 20px; border-radius:20px; margin-top:15px; cursor:pointer;">Open ️</button>
+        </div>
+    </div>
+
+    <div id="main-container" class="hidden">
+        <div id="question-screen">
+            <h1 id="question-text">Will you be my Valentine? </h1>
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn" style="position: static; margin-top: 20px;">No</button>
+        </div>
+
+        <div id="success-screen" class="hidden">
+            <h1>Yeyy! Thank you so much!</h1>
+            <p>Happy Valentines, my lovee!</p>
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJqZ3RzbmZ2NXFpZ3R2Z3R2Z3R2Z3R2Z3R2Z3R2Z3R2Z3R2JmcmFwaWQmZXA9djFfaW50ZXJuYWxfZ2lmX2J5X2lkJmN0PWc/chzz1FQgqhytWRWbp3/giphy.gif" class="minion-gif">
+            <br>
+            <button id="flowerBtn" style="background:#9c27b0; color:white; border:none; padding:12px 25px; border-radius:20px; cursor:pointer;">A little surprise </button>
+        </div>
+
+        <div id="flower-screen" class="hidden">
+            <div class="bouquet-container">
+                <div class="flower f1"><div class="center"></div><div class="petal" style="transform:rotate(0deg)"></div><div class="petal" style="transform:rotate(90deg)"></div><div class="petal" style="transform:rotate(180deg)"></div><div class="petal" style="transform:rotate(270deg)"></div></div>
+                <div class="flower f2"><div class="center"></div><div class="petal" style="transform:rotate(0deg)"></div><div class="petal" style="transform:rotate(90deg)"></div><div class="petal" style="transform:rotate(180deg)"></div><div class="petal" style="transform:rotate(270deg)"></div></div>
+                <div class="flower f3"><div class="center"></div><div class="petal" style="transform:rotate(0deg)"></div><div class="petal" style="transform:rotate(90deg)"></div><div class="petal" style="transform:rotate(180deg)"></div><div class="petal" style="transform:rotate(270deg)"></div></div>
+                <div class="flower f4"><div class="center"></div><div class="petal" style="transform:rotate(0deg)"></div><div class="petal" style="transform:rotate(90deg)"></div><div class="petal" style="transform:rotate(180deg)"></div><div class="petal" style="transform:rotate(270deg)"></div></div>
+                <div class="flower f5"><div class="center"></div><div class="petal" style="transform:rotate(0deg)"></div><div class="petal" style="transform:rotate(90deg)"></div><div class="petal" style="transform:rotate(180deg)"></div><div class="petal" style="transform:rotate(270deg)"></div></div>
+                <div class="stem-bundle"></div>
+            </div>
+            <div class="letter-box">
+                <p>"To someone very special... thank you for saying Yes! I hope these purple flowers make you smile."</p>
+            </div>
+            <button onclick="location.reload()" style="background: #ff4d6d; color: white; border:none; padding:10px 20px; border-radius:20px; margin-top:20px; cursor:pointer;">Restart </button>
+        </div>
+    </div>
+
+    <script>
+        function startApp() {
+            document.getElementById('overlay').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('overlay').classList.add('hidden');
+                document.getElementById('main-container').classList.remove('hidden');
+            }, 500);
+            createHearts();
+        }
+
+        let yesScale = 1;
+        let noOpacity = 1;
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+
+        function moveNoButton() {
+            // Change position to fixed so it can jump anywhere
+            noBtn.style.position = 'fixed';
+
+            // Calculate random positions excluding the center
+            let x, y;
+            const padding = 100;
+
+            // Generate random X/Y while keeping the button away from the expanding Yes button
+            x = Math.random() * (window.innerWidth - padding);
+            y = Math.random() * (window.innerHeight - padding);
+
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+
+            // Grow Yes Button
+            yesScale += 1.5;
+            yesBtn.style.transform = `scale(${yesScale})`;
+
+            // Fade out No Button
+            noOpacity -= 0.15;
+            noBtn.style.opacity = noOpacity;
+
+            if (noOpacity <= 0 || yesScale > 20) {
+                noBtn.style.display = 'none';
+            }
+        }
+
+        // Logic for the jumping/disappearing No button
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('click', moveNoButton);
+
+        yesBtn.addEventListener('click', () => {
+            document.getElementById('question-screen').classList.add('hidden');
+            noBtn.style.display = 'none';
+            document.getElementById('success-screen').classList.remove('hidden');
+        });
+
+        document.getElementById('flowerBtn').addEventListener('click', () => {
+            document.getElementById('success-screen').classList.add('hidden');
+            document.getElementById('flower-screen').classList.remove('hidden');
+        });
+
+        function createHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 5000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
